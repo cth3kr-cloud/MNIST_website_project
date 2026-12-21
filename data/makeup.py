@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from tensorflow.keras.datasets import mnist
 
+
 def main():
 	(X_train, y_train), (X_test, y_test) = mnist.load_data()
 
@@ -55,6 +56,19 @@ def main():
 	print("학습 데이터:", train_df.shape)
 	print("테스트 데이터:", test_df.shape)
 
+	# 전처리된 데이터 저장
+	X_train_processed = train_df.iloc[:, :-1].to_numpy(dtype="float32")
+	X_test_processed = test_df.iloc[:, :-1].to_numpy(dtype="float32")
+
+	np.savez(
+		"mnist_data.npz",
+		X_train=X_train_processed,
+		y_train=y_train,
+		X_test=X_test_processed,
+		y_test=y_test
+	)
+
+	print("\nMNIST 데이터 파일 저장 완료!")
 	print("\n모든 데이터 처리 완료!")
 
 
