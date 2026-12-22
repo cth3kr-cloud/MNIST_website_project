@@ -58,8 +58,6 @@ def main():
 
 	# 전처리된 데이터 저장
 	x_train_processed = train_df.iloc[:, :-1].to_numpy(dtype="float32")
-	x_test_processed\
-		= test_df.iloc[:, :-1].to_numpy(dtype="float32")
 
 	np.savez(
 		"mnist_data.npz",
