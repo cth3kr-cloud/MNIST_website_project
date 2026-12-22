@@ -56,17 +56,17 @@ def main():
 	print("학습 데이터:", train_df.shape)
 	print("테스트 데이터:", test_df.shape)
 
-	# 전처리된 데이터 저장
-	x_train_processed = train_df.iloc[:, :-1].to_numpy(dtype="float32")
+	    # 전처리된 데이터 저장
+    x_train_processed = train_df.iloc[:, :-1].to_numpy(dtype="float32")
     x_test_processed = test_df.iloc[:, :-1].to_numpy(dtype="float32")
-	
-	np.savez(
-		"mnist_data.npz",
-		X_train=x_train_processed,
-		y_train=y_train,
-		X_test=x_test_processed,
-		y_test=y_test
-	)
+
+    np.savez(
+        "mnist_data.npz",
+        X_train=x_train_processed,
+        y_train=y_train,
+        X_test=x_test_processed,
+        y_test=y_test
+    )
 
 	print("\nMNIST 데이터 파일 저장 완료!")
 
