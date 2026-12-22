@@ -1,7 +1,12 @@
+
+import os
 import numpy as np
 
-# 1. 학습된 모델 불러오기
-model = np.load("mnist_model.npz")
+# 1. 현재 predict.py 파일이 있는 폴더 기준으로 모델 불러오기
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "mnist_model.npz")
+
+model = np.load(MODEL_PATH)
 
 W1 = model["W1"]
 b1 = model["b1"]
@@ -45,5 +50,3 @@ def predict(X):
     predicted_labels = np.argmax(y_pred, axis=1)
 
     return predicted_labels, y_pred
-
-

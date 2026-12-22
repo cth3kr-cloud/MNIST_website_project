@@ -1,7 +1,18 @@
+
+import os
+import sys
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from PIL import Image
 import numpy as np
+
+# AI 폴더의 predict.py 연결
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AI_DIR = os.path.join(BASE_DIR, "ai")
+sys.path.append(AI_DIR)
+
+from predict import predict as ai_predict
 
 app = Flask(__name__)
 CORS(app)
@@ -11,10 +22,13 @@ def preprocess_image(file):
     image = Image.open(file).convert("L")
     image = image.resize((28, 28))
 
-    image = np.array(image)
-    image = image.astype("float32") / 255.0
+    image = np.array(image).astype("float32") / 255.0
 
-    image = image.reshape(1, 28, 28, 1)
+    # MNIST 학습 데이터와 명암 방향 맞추기
+    image = 1.0 - image
+
+    # AI 모델 입력 형태로 변환
+    image = image.reshape(1, 784)
 
     return image
 
@@ -37,13 +51,15 @@ def predict():
     try:
         image = preprocess_image(file)
 
-        # AI 모델 예측 부분
-        # prediction = model.predict(image)
-        # predicted_digit = int(np.argmax(prediction))
+        # 학습된 AI 모델로 숫자 예측
+        predicted_labels, probabilities = ai_predict(image)
 
-        # 모델 연결 전 테스트용
-        predicted_digit = 0
-
+        predicted_digit = int(predicted_labels[0])
+        
+        print("입력 이미지 최솟값:", image.min())
+        print("입력 이미지 최댓값:", image.max())
+        print("예측 확률:", probabilities[0])
+        print("예측 숫자:", predicted_digit)
         return jsonify({
             "prediction": predicted_digit
         })

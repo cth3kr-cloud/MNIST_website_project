@@ -12,7 +12,7 @@ y_test
 MNIST 데이터 불러오기
 """
 
-data = np.load("mnist_data.npz")
+data = np.load("../data/새 폴더/mnist_data.npz")
 
 X_train = data["X_train"]
 y_train = data["y_train"]
@@ -257,6 +257,4 @@ def main(X_train, y_train, X_test, y_test):
 
 
 if __name__ == "__main__":
-
-    # data 팀에서 X_train, y_train, _X_test, y_test를 받아야 함
     main(X_train, y_train, X_test, y_test)
